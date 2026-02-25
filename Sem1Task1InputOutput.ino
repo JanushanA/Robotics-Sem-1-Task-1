@@ -19,7 +19,7 @@ const int ledPin = 5;
 const int servoPin = 4;
 
 // Motor(H Bridge)
-const int enaPin = 10;  //speed pin
+const int enaPin = 6;  //speed pin (Servo Library disables PWM pin 9&10)
 const int in1Pin = 11;
 const int in2Pin = 12;
 
@@ -27,7 +27,7 @@ const int in2Pin = 12;
 const int distMinCm = 5;
 const int distMaxCm = 60;     // beyond this motor stops
 
-const int motorMinPwm = 60;   // when motor runs, never below this
+const int motorMinPwm  = 60;   // when motor runs, never below this
 const int motorMaxPwm = 255;
 
 int soundBaseline = 50;       // room base volume(stops ambient room noise effecting the sound sensor)
@@ -115,7 +115,7 @@ void loop() {
     if (distTemp < distMinCm) distTemp = distMinCm;
     if (distTemp > distMaxCm) distTemp = distMaxCm;
 
-    motorSpeed = map(distTemp, distMaxCm, distMinCm, motorMinPwm, motorMaxPwm);
+    motorSpeed = map(distTemp, distMaxCm, distMinCm, motorMinPwm, motorMaxPwm) - 50;
   } else {
     motorSpeed = 0;
   }
